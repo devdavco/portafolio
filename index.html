@@ -10,8 +10,15 @@
   />
   <meta name="theme-color" content="#14161a" />
 
+  <link rel="canonical" href="https://davidcorrales.dev/" />
+  <link rel="alternate" hreflang="es" href="https://davidcorrales.dev/" />
+  <link rel="alternate" hreflang="en" href="https://davidcorrales.dev/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://davidcorrales.dev/" />
+
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://davidcorrales.dev/" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="David Corrales - Desarrollador Full Stack Java Junior" />
   <meta
     property="og:description"
@@ -56,6 +63,7 @@
         <!-- <a href="/blog/">Blog</a> -->
         <a href="#contacto">Contacto</a>
       </div>
+      <a class="lang-switch" href="/en/" hreflang="en" lang="en" aria-label="EN, read this site in English">EN</a>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar a tema claro" hidden>
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -91,7 +99,7 @@
             >GitHub</a>
             <a
               class="link-secondary"
-              href="/David_Corrales_CV.pdf"
+              href="/CV_Juan_David_Corrales_Java_Full_Stack_Developer_ES.pdf"
               download
               type="application/pdf"
             >CV<span class="visually-hidden"> (descargar PDF)</span></a>
@@ -143,7 +151,8 @@
         Después de 6 años como independiente, busco una práctica o un primer empleo como
         desarrollador Java, para aportar mis conocimientos en la construcción de software junto a
         personas que compartan esa misma motivación. Por eso sigo formándome cada día, a la espera
-        de la oportunidad de demostrar lo que puedo aportar.
+        de la oportunidad de demostrar lo que puedo aportar. Estoy abierto a trabajo presencial,
+        híbrido o remoto, y a mudarme si el puesto lo requiere.
       </p>
     </section>
 
@@ -152,7 +161,7 @@
       <h2 id="formacion-heading">Formación y trayectoria</h2>
       <ul class="timeline">
         <li>
-          <span class="timeline-status">En curso <span class="timeline-status-sub">8º semestre</span></span>
+          <span class="timeline-status">En curso <span class="timeline-status-sub">8.º semestre</span></span>
           <div class="timeline-body">
             <p class="timeline-title">Ingeniería Multimedia</p>
             <p class="timeline-detail">
@@ -265,7 +274,7 @@
         >
           <img
             src="img/coworking-dashboard.webp"
-            alt="Vista de cliente del Sistema de Reservas: tarjetas de espacios, formulario de reserva con fecha y horario, y franjas libres del día"
+            alt="Vista de cliente del sistema de reservas: tarjetas de espacios, formulario de reserva con fecha y horario, y franjas libres del día"
             width="1400"
             height="560"
             loading="lazy"
@@ -406,7 +415,7 @@
       <article class="project-card">
         <a
           class="project-media"
-          href="https://devdavco.github.io/TechnoPet/"
+          href="https://technopet.cloudflare-bubbling537.workers.dev/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Abrir el sitio en línea de TechnoPet"
@@ -421,14 +430,13 @@
         </a>
         <p class="project-meta">
           <span class="project-kind project-kind-team">En equipo</span>
-          <span class="project-status">En construcción</span>
         </p>
         <h3 class="project-title">TechnoPet, tienda virtual de productos para mascotas</h3>
         <p class="project-description">
           Tienda virtual que construimos en equipo en el bootcamp de Generation Colombia (Grupo 9,
           cohorte 14). Tiene catálogo de productos, carrito, registro e inicio de sesión y un panel
           de administración. El backend es una API en Spring Boot con autenticación mediante JWT y
-          los datos viven en MySQL. Sigue en construcción.
+          los datos viven en MySQL.
         </p>
         <ul class="project-tags">
           <li>HTML</li>
@@ -441,12 +449,16 @@
           <li>Spring Data JPA</li>
           <li>MySQL</li>
           <li>Gradle</li>
+          <li>Cloudflare</li>
+          <li>Northflank</li>
+          <li>Snap Deploy</li>
         </ul>
         <p class="project-note">
-          Mi contribución: hice el footer, la página de login a partir del wireframe del equipo, la sección 
-          "Conoce Techno Pet" de la página "sobre nosotros" y, en el catálogo, la barra de búsqueda y la paginación. 
-          También apoyé la implementación de JWT, las pruebas de la API con Bruno | Postman y el uso de localStorage. 
-          Cada quien tenía tareas asignadas, pero revisábamos e integrábamos el trabajo en conjunto
+          Mi contribución: hice el footer, la página de login a partir del wireframe del equipo, la
+          sección "Conoce TechnoPet" de la página "sobre nosotros" y, en el catálogo, la barra de
+          búsqueda y la paginación. También apoyé la implementación de JWT, las pruebas de la API con
+          Bruno | Postman y el uso de localStorage. Cada quien tenía tareas asignadas, pero revisábamos
+          e integrábamos el trabajo en conjunto.
         </p>
         <p class="project-note">
           Colaboradores (Grupo 9, cohorte 14):
@@ -486,14 +498,14 @@
               <li>API REST por capas, con validación de datos y manejo de excepciones.</li>
               <li>Catálogo por categorías con búsqueda y paginación, carrito y panel de administración.</li>
               <li>MySQL con modelo entidad-relación, scripts de creación y datos de prueba.</li>
-              <li>Frontend desplegado en GitHub Pages.</li>
+              <li>Desplegado en la nube con Cloudflare, Northflank y Snap Deploy.</li>
             </ul>
           </div>
         </div>
         <div class="project-links">
           <a
             class="link-secondary"
-            href="https://devdavco.github.io/TechnoPet/"
+            href="https://technopet.cloudflare-bubbling537.workers.dev/"
             target="_blank"
             rel="noopener noreferrer"
           >Ver sitio en línea</a>

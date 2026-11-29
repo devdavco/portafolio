@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Corrales - Junior Full Stack Java Developer</title>
+  <meta
+    name="description"
+    content="David Corrales, Multimedia Engineering student focused on full stack development with Java, Spring Boot, and Angular. Deployments on AWS with Docker. Portfolio, education, and contact."
+  />
+  <meta name="theme-color" content="#14161a" />
+
+  <link rel="canonical" href="https://davidcorrales.dev/en/" />
+  <link rel="alternate" hreflang="es" href="https://davidcorrales.dev/" />
+  <link rel="alternate" hreflang="en" href="https://davidcorrales.dev/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://davidcorrales.dev/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://davidcorrales.dev/en/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_CO" />
+  <meta property="og:title" content="David Corrales - Junior Full Stack Java Developer" />
+  <meta
+    property="og:description"
+    content="Multimedia Engineering student focused on full stack development with Java, Spring Boot, and Angular. Deployments on AWS with Docker. Open to job offers."
+  />
+  <meta property="og:image" content="https://davidcorrales.dev/img/Juan_Corrales_Dev_FullStack_Java_SpringBoot_Backend.jpg" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    // Aplica el tema guardado (o el del sistema) antes de pintar, para evitar parpadeos.
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Versión en inglés. Mantener sincronizada con /index.html (ver README). El blog no se incluye. -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-brand" href="#hero">David Corrales</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#stack">Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="lang-switch" href="/" hreflang="es" lang="es" aria-label="ES, ver el sitio en español">ES</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" hidden>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== Hero ===================== -->
+    <section id="hero" class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">David Corrales</h1>
+          <p class="hero-subtitle">
+            I'm a junior full stack Java developer. I build APIs with Spring Boot and interfaces
+            with Angular, and I deploy them on AWS with Docker. I'm in my final year of Multimedia
+            Engineering.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="mailto:hola@davidcorrales.dev">Email me</a>
+            <a
+              class="link-secondary"
+              href="https://www.linkedin.com/in/juandavidcorrales/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >LinkedIn</a>
+            <a
+              class="link-secondary"
+              href="https://github.com/devdavco"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub</a>
+            <a
+              class="link-secondary"
+              href="/CV_Juan_David_Corrales_Java_Full_Stack_Developer_EN.pdf"
+              download
+              type="application/pdf"
+            >CV<span class="visually-hidden"> (download PDF)</span></a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img
+            class="hero-photo"
+            src="/img/Juan_Corrales_Dev_FullStack_Java_SpringBoot_Backend.jpg"
+            alt="David Corrales"
+            width="800"
+            height="800"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== About ===================== -->
+    <section id="about" class="section prose-section" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>
+        I come from technical support and hardware maintenance. For more than six years, I worked
+        as a freelancer. I handled customer service, sales management, and IT security best
+        practices. That experience led me to retrain as a full stack developer. Now I study Java and
+        Spring Boot for the backend, and Angular for the frontend. I also have a foundation in
+        JavaScript, Python, SQL, HTML, and CSS, and I'm learning microservices.
+      </p>
+      <p>
+        I've already done my first real deployment in the cloud: a web application on AWS. I
+        packaged it in Docker containers and ran it on an EC2 instance. I connected it to a
+        PostgreSQL database on Amazon RDS. Now I'm preparing for the AWS Certified Cloud
+        Practitioner exam. I'm also exploring other services, such as Aurora and DynamoDB.
+      </p>
+      <p>
+        My path started when I was 15. My grandparents saw my interest in computers. They enrolled
+        me in a computer maintenance and repair course. It was a big surprise: thanks to that
+        course, I earned my first income as a freelancer. Since then, I've wanted to understand how
+        both hardware and software work. That curiosity keeps growing.
+      </p>
+      <p>
+        Over time, I saw that there is a lot to learn in this field. So I started going to developer
+        events and hackathons. I also traveled to other cities to attend tech meetups. I like running 
+        into new errors as I move forward. Each one shows me a skill I need to develop to fix it.
+      </p>
+      <p>
+        After six years as a freelancer, I'm looking for an internship or my first job as a Java
+        developer. I want to use what I know to build software with people who share that
+        motivation. That's why I keep learning every day. I want the chance to show what I can do.
+        I'm open to on-site, hybrid, or remote work, and to relocating if the role requires it.
+      </p>
+    </section>
+
+    <!-- ===================== Education ===================== -->
+    <section id="education" class="section timeline-section" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education and training</h2>
+      <ul class="timeline">
+        <li>
+          <span class="timeline-status">Ongoing <span class="timeline-status-sub">8th semester</span></span>
+          <div class="timeline-body">
+            <p class="timeline-title">Multimedia Engineering</p>
+            <p class="timeline-detail">
+              Universidad de San Buenaventura Cali. I'm working on my final degree project.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-status">Ongoing</span>
+          <div class="timeline-body">
+            <p class="timeline-title">Junior Full Stack Java Developer Bootcamp</p>
+            <p class="timeline-detail">Generation Colombia. I'm finishing the bootcamp.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline-status">Preparing</span>
+          <div class="timeline-body">
+            <p class="timeline-title">AWS Certified Cloud Practitioner</p>
+            <p class="timeline-detail">I'm preparing for the AWS cloud fundamentals certification.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== Tech stack ===================== -->
+    <section id="stack" class="section stack-section" aria-labelledby="stack-heading">
+      <h2 id="stack-heading">Tech stack</h2>
+      <div class="stack-grid">
+        <div class="stack-block stack-block-primary">
+          <h3>Backend</h3>
+          <ul class="stack-list">
+            <li><img src="/img/icons/springboot.svg" alt="" width="28" height="28" loading="lazy" />Spring Boot</li>
+            <li><img src="/img/icons/hibernate.svg" alt="" width="28" height="28" loading="lazy" />Hibernate</li>
+            <li><img src="/img/icons/maven.svg" alt="" width="28" height="28" loading="lazy" />Maven</li>
+            <li class="stack-item-compact"><img src="/img/icons/nodejs.svg" alt="" width="28" height="28" loading="lazy" />Node.js <span class="stack-note">(basic)</span></li>
+            <li><img src="/img/icons/microservices.svg" alt="" width="28" height="28" loading="lazy" />Microservices <span class="stack-note">(basic)</span></li>
+          </ul>
+        </div>
+        <div class="stack-block">
+          <h3>Databases</h3>
+          <ul class="stack-list">
+            <li><img src="/img/icons/postgresql.svg" alt="" width="28" height="28" loading="lazy" />PostgreSQL</li>
+            <li><img src="/img/icons/database.svg" alt="" width="28" height="28" loading="lazy" />SQL</li>
+            <li><img src="/img/icons/aws.svg" alt="" width="28" height="28" loading="lazy" />Amazon Aurora <span class="stack-note">(basic)</span></li>
+            <li><img src="/img/icons/database.svg" alt="" width="28" height="28" loading="lazy" />NoSQL <span class="stack-note">(basic)</span></li>
+            <li><img src="/img/icons/dynamodb.svg" alt="" width="28" height="28" loading="lazy" />DynamoDB <span class="stack-note">(basic)</span></li>
+            <li><img src="/img/icons/mongodb.svg" alt="" width="28" height="28" loading="lazy" />MongoDB <span class="stack-note">(basic)</span></li>
+          </ul>
+        </div>
+        <div class="stack-block">
+          <h3>Frontend</h3>
+          <ul class="stack-list">
+            <li><img src="/img/icons/html5.svg" alt="" width="28" height="28" loading="lazy" />HTML</li>
+            <li><img src="/img/icons/css3.svg" alt="" width="28" height="28" loading="lazy" />CSS</li>
+            <li><img src="/img/icons/angular.svg" alt="" width="28" height="28" loading="lazy" />Angular</li>
+            <li><img src="/img/icons/bootstrap.svg" alt="" width="28" height="28" loading="lazy" />Bootstrap</li>
+          </ul>
+        </div>
+        <div class="stack-block">
+          <h3>Languages</h3>
+          <ul class="stack-list">
+            <li><img src="/img/icons/java.svg" alt="" width="28" height="28" loading="lazy" />Java</li>
+            <li><img src="/img/icons/javascript.svg" alt="" width="28" height="28" loading="lazy" />JavaScript</li>
+            <li><img src="/img/icons/typescript.svg" alt="" width="28" height="28" loading="lazy" />TypeScript <span class="stack-note">(basic)</span></li>
+            <li><img src="/img/icons/python.svg" alt="" width="28" height="28" loading="lazy" />Python <span class="stack-note">(basic)</span></li>
+          </ul>
+        </div>
+        <div class="stack-block">
+          <h3>Testing</h3>
+          <ul class="stack-list">
+            <li><img src="/img/icons/junit.svg" alt="" width="28" height="28" loading="lazy" />JUnit <span class="stack-note">(basic)</span></li>
+            <li><img src="/img/icons/jest.svg" alt="" width="28" height="28" loading="lazy" />Jest <span class="stack-note">(basic)</span></li>
+            <li><img src="/img/icons/playwright.svg" alt="" width="28" height="28" loading="lazy" />Playwright <span class="stack-note">(basic)</span></li>
+          </ul>
+        </div>
+        <div class="stack-block stack-block-wide">
+          <h3>Cloud and DevOps</h3>
+          <ul class="stack-list">
+            <li><img src="/img/icons/aws.svg" alt="" width="28" height="28" loading="lazy" />AWS EC2</li>
+            <li><img src="/img/icons/aws.svg" alt="" width="28" height="28" loading="lazy" />Amazon RDS</li>
+            <li><img src="/img/icons/docker.svg" alt="" width="28" height="28" loading="lazy" />Docker</li>
+            <li><img src="/img/icons/kubernetes.svg" alt="" width="28" height="28" loading="lazy" />Kubernetes</li>
+            <li><img src="/img/icons/nginx.svg" alt="" width="28" height="28" loading="lazy" />nginx</li>
+            <li><img src="/img/icons/linux.svg" alt="" width="28" height="28" loading="lazy" />Linux / SSH</li>
+          </ul>
+        </div>
+        <div class="stack-block stack-block-wide">
+          <h3>Tools</h3>
+          <ul class="stack-list">
+            <li><img src="/img/icons/git.svg" alt="" width="28" height="28" loading="lazy" />Git</li>
+            <li><img src="/img/icons/github.svg" alt="" width="28" height="28" loading="lazy" />GitHub</li>
+            <li><img src="/img/icons/postman.svg" alt="" width="28" height="28" loading="lazy" />Postman</li>
+            <li><img src="/img/icons/bruno.svg" alt="" width="28" height="28" loading="lazy" />Bruno</li>
+            <li><img src="/img/icons/swagger.svg" alt="" width="28" height="28" loading="lazy" />Swagger</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Projects ===================== -->
+    <section id="projects" class="section projects-section" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <article class="project-card">
+        <a
+          class="project-media"
+          href="https://github.com/devdavco/coworking-light"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open the coworking booking system repository"
+        >
+          <img
+            src="/img/coworking-dashboard.webp"
+            alt="Client view of the booking system: space cards, a booking form with date and time, and the free time slots for the day"
+            width="1400"
+            height="560"
+            loading="lazy"
+          />
+        </a>
+        <p class="project-meta">
+          <span class="project-kind">Personal project</span>
+          <span class="project-status">Demo temporarily offline</span>
+        </p>
+        <h3 class="project-title">AWS deployment of a coworking booking system</h3>
+        <p class="project-description">
+          I put a coworking booking web app into production. It has a Spring Boot API, an Angular
+          frontend, and a PostgreSQL database. I set up the development and production environments
+          so credentials come from environment variables, not from the code. I also created a simple
+          workflow to release new versions.
+        </p>
+        <ul class="project-tags">
+          <li>Docker</li>
+          <li>Docker Compose</li>
+          <li>AWS EC2</li>
+          <li>Amazon RDS</li>
+          <li>PostgreSQL</li>
+          <li>nginx</li>
+        </ul>
+        <p class="project-note">
+          I packaged the backend and frontend in Docker containers. They run the same way on my
+          computer and on the server. I build the images and push them to Docker Hub. An EC2 instance
+          (a virtual server on AWS) pulls and runs them. nginx serves the page and forwards requests to
+          the API. The database runs on Amazon RDS, the managed PostgreSQL service from AWS. RDS
+          handles backups and maintenance. The demo is offline for now, but the repository has
+          screenshots of the project.
+        </p>
+        <div class="project-details">
+          <div>
+            <h4>Challenges and solutions</h4>
+            <ul>
+              <li>My Railway trial ended, so I migrated the backend to AWS with EC2 and RDS.</li>
+              <li>I learned the flow from code to deployment by practicing in the AWS console.</li>
+              <li>I associated an Elastic IP with the EC2 instance to keep a fixed IP address.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Key features</h4>
+            <ul>
+              <li>Client and admin roles.</li>
+              <li>No overlapping bookings, thanks to row locking in the database.</li>
+              <li>Authentication with JWT.</li>
+              <li>Flyway migrations and continuous integration with GitHub Actions.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What I learned</h4>
+            <ul>
+              <li>I took the project from start to finish: from the first sprint to the cloud deployment.</li>
+              <li>Now I know the differences between EC2 instance types.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-links">
+          <a
+            class="link-secondary"
+            href="https://github.com/devdavco/coworking-light"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View repository</a>
+        </div>
+      </article>
+      <article class="project-card">
+        <a
+          class="project-media"
+          href="https://chromewebstore.google.com/detail/simple-translate/alodemhdoppdhapkadiedlilchaceijm"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View Hotkey Translate on the Chrome Web Store"
+        >
+          <img
+            src="/img/hotkey-translate.webp"
+            alt="Hotkey Translate: text selected on a web page and translated with the Ctrl + Shift + 1 shortcut"
+            width="1400"
+            height="560"
+            loading="lazy"
+          />
+        </a>
+        <p class="project-meta">
+          <span class="project-kind">Personal project</span>
+        </p>
+        <h3 class="project-title">Hotkey Translate</h3>
+        <p class="project-description">
+          I built a Chrome extension (Manifest V3) that translates selected text with a keyboard
+          shortcut (Ctrl + Shift + 1). It also plays the pronunciation (Ctrl + Shift + 2) without
+          leaving the page. It opens Google Translate with the selection already translated. It plays
+          the audio from an offscreen document and uses the system voice (chrome.tts) as a fallback.
+          Its old name was Simple Translate.
+        </p>
+        <ul class="project-tags">
+          <li>JavaScript</li>
+          <li>Chrome extension (Manifest V3)</li>
+          <li>Offscreen API</li>
+          <li>chrome.tts</li>
+        </ul>
+        <p class="project-note">
+          I published it on the Chrome Web Store, and I keep improving it.
+        </p>
+        <div class="project-details">
+          <div>
+            <h4>Challenges and solutions</h4>
+            <ul>
+              <li>I wanted to translate quickly with a couple of keys, so I used keyboard shortcuts.</li>
+              <li>I started from scratch. I studied and coded until it worked.</li>
+              <li>I registered as a Chrome Web Store developer to publish it.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Key features</h4>
+            <ul>
+              <li>Translates selected text with Ctrl + Shift + 1.</li>
+              <li>Plays the pronunciation with Ctrl + Shift + 2.</li>
+              <li>Audio from an offscreen document, with chrome.tts as a fallback.</li>
+              <li>Published on the Chrome Web Store with Manifest V3.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-links">
+          <a
+            class="link-secondary"
+            href="https://chromewebstore.google.com/detail/simple-translate/alodemhdoppdhapkadiedlilchaceijm"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View on the Chrome Web Store</a>
+          <a
+            class="link-secondary"
+            href="https://github.com/devdavco/hotkey-translate"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View repository</a>
+        </div>
+      </article>
+      <article class="project-card">
+        <a
+          class="project-media"
+          href="https://technopet.cloudflare-bubbling537.workers.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open the TechnoPet live site"
+        >
+          <img
+            src="/img/technopet.webp"
+            alt="TechnoPet home page in Spanish: a menu with catalog, about, and contact links, and a carousel of tech products for pets"
+            width="1400"
+            height="560"
+            loading="lazy"
+          />
+        </a>
+        <p class="project-meta">
+          <span class="project-kind project-kind-team">Team project</span>
+        </p>
+        <h3 class="project-title">TechnoPet, an online store for pet products</h3>
+        <p class="project-description">
+          We built this online store as a team in the Generation Colombia bootcamp (Group 9, cohort
+          14). It has a product catalog, a shopping cart, sign-up and sign-in, and an admin panel. The
+          backend is a Spring Boot API with JWT authentication, and MySQL stores the data.
+        </p>
+        <ul class="project-tags">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Java 21</li>
+          <li>Spring Boot</li>
+          <li>Spring Security</li>
+          <li>JWT</li>
+          <li>Spring Data JPA</li>
+          <li>MySQL</li>
+          <li>Gradle</li>
+          <li>Cloudflare</li>
+          <li>Northflank</li>
+          <li>Snap Deploy</li>
+        </ul>
+        <p class="project-note">
+          My contribution: I built the footer and the login page, based on the team's wireframe. I
+          also built the "Meet TechnoPet" section of the About us page. In the catalog, I built the
+          search bar and the pagination. I helped with the JWT implementation, the API tests with
+          Bruno | Postman, and the use of localStorage. Each of us had assigned tasks, but we reviewed
+          and integrated the work together.
+        </p>
+        <p class="project-note">
+          Collaborators (Group 9, cohort 14):
+          <a
+            class="link-secondary"
+            href="https://github.com/JessicaMP"
+            target="_blank"
+            rel="noopener noreferrer"
+          >JessicaMP</a>,
+          <a
+            class="link-secondary"
+            href="https://github.com/stefa77777"
+            target="_blank"
+            rel="noopener noreferrer"
+          >stefa77777</a>, and
+          <a
+            class="link-secondary"
+            href="https://github.com/Juanramosac"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Juanramosac</a>.
+        </p>
+        <div class="project-details">
+          <div>
+            <h4>Challenges and solutions</h4>
+            <ul>
+              <li>There were four of us in one repository. We used one branch per feature, so we didn't overwrite each other's code.</li>
+              <li>We agreed on the endpoints and data formats before we connected the frontend and the backend.</li>
+              <li>I helped with JWT: a Spring Security filter validates the token before the request reaches the controller.</li>
+              <li>We tested the API with Bruno and Postman, and we stored data in localStorage.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Key features</h4>
+            <ul>
+              <li>Sign-up and sign-in with JWT (Spring Security and JJWT).</li>
+              <li>Layered REST API with data validation and exception handling.</li>
+              <li>Catalog by category with search and pagination, a shopping cart, and an admin panel.</li>
+              <li>MySQL with an entity-relationship model, creation scripts, and test data.</li>
+              <li>Deployed to the cloud with Cloudflare, Northflank, and Snap Deploy.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-links">
+          <a
+            class="link-secondary"
+            href="https://technopet.cloudflare-bubbling537.workers.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View live site</a>
+          <a
+            class="link-secondary"
+            href="https://github.com/devdavco/TechnoPet"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View repository</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== Contact ===================== -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Email</span>
+          <a href="mailto:hola@davidcorrales.dev">hola@davidcorrales.dev</a>
+        </li>
+        <li>
+          <span class="contact-label">LinkedIn</span>
+          <a
+            href="https://www.linkedin.com/in/juandavidcorrales/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >linkedin.com/in/juandavidcorrales</a>
+        </li>
+        <li>
+          <span class="contact-label">GitHub</span>
+          <a
+            href="https://github.com/devdavco"
+            target="_blank"
+            rel="noopener noreferrer"
+          >github.com/devdavco</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>David Corrales, <span id="year"></span>. Cali, Colombia.</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

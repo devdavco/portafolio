@@ -166,6 +166,28 @@ a {
   display: none;
 }
 
+/* Selector de idioma: misma caja que el botón de tema */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.lang-switch:hover,
+.lang-switch:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
   color: var(--accent);
@@ -625,6 +647,7 @@ a {
     flex: 1;
   }
 
+  .lang-switch,
   .theme-toggle {
     order: 2;
   }
