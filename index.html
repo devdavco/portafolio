@@ -128,32 +128,35 @@
         hoy me formo en Java y Spring Boot para el backend y Angular para el frontend, con bases en
         JavaScript, Python, SQL, HTML y CSS, y estoy aprendiendo microservicios.
       </p>
-      <p>
-        En la nube ya tengo un primer despliegue real: subí una aplicación web a AWS. La
-        empaqueté en contenedores Docker, la puse a correr en una instancia EC2 y conecté su base de
-        datos PostgreSQL en Amazon RDS. Ahora me preparo para la certificación AWS Certified Cloud
-        Practitioner y sigo explorando otros servicios como Aurora y DynamoDB.
-      </p>
-      <p>
-        Mi camino empezó a los 15 años. Mis abuelos notaron mi interés por las computadoras y me
-        inscribieron en un curso de mantenimiento y reparación de equipos. Fue una gran sorpresa:
-        gracias a ese curso generé mis primeros ingresos como independiente y, desde entonces, mi
-        curiosidad por entender cómo funciona no solo el hardware sino también el software no ha
-        parado de crecer.
-      </p>
-      <p>
-        Con el tiempo vi que en esta profesión hay mucho por aprender, así que empecé a asistir a
-        eventos de desarrollo y hackathons, y a viajar fuera de mi ciudad para participar en
-        encuentros de tecnología. Me encanta ver cómo, a medida que avanzo, aparecen errores y
-        también la destreza que debo cultivar para resolverlos.
-      </p>
-      <p>
-        Después de 6 años como independiente, busco una práctica o un primer empleo como
-        desarrollador Java, para aportar mis conocimientos en la construcción de software junto a
-        personas que compartan esa misma motivación. Por eso sigo formándome cada día, a la espera
-        de la oportunidad de demostrar lo que puedo aportar. Estoy abierto a trabajo presencial,
-        híbrido o remoto, y a mudarme si el puesto lo requiere.
-      </p>
+      <div id="sobre-mi-mas" class="expandable">
+        <p>
+          En la nube ya tengo un primer despliegue real: subí una aplicación web a AWS. La
+          empaqueté en contenedores Docker, la puse a correr en una instancia EC2 y conecté su base de
+          datos PostgreSQL en Amazon RDS. Ahora me preparo para la certificación AWS Certified Cloud
+          Practitioner y sigo explorando otros servicios como Aurora y DynamoDB.
+        </p>
+        <p>
+          Mi camino empezó a los 15 años. Mis abuelos notaron mi interés por las computadoras y me
+          inscribieron en un curso de mantenimiento y reparación de equipos. Fue una gran sorpresa:
+          gracias a ese curso generé mis primeros ingresos como independiente y, desde entonces, mi
+          curiosidad por entender cómo funciona no solo el hardware sino también el software no ha
+          parado de crecer.
+        </p>
+        <p>
+          Con el tiempo vi que en esta profesión hay mucho por aprender, así que empecé a asistir a
+          eventos de desarrollo y hackathons, y a viajar fuera de mi ciudad para participar en
+          encuentros de tecnología. Me encanta ver cómo, a medida que avanzo, aparecen errores y
+          también la destreza que debo cultivar para resolverlos.
+        </p>
+        <p>
+          Después de 6 años como independiente, busco una práctica o un primer empleo como
+          desarrollador Java, para aportar mis conocimientos en la construcción de software junto a
+          personas que compartan esa misma motivación. Por eso sigo formándome cada día, a la espera
+          de la oportunidad de demostrar lo que puedo aportar. Estoy abierto a trabajo presencial,
+          híbrido o remoto, y a mudarme si el puesto lo requiere.
+        </p>
+      </div>
+      <button type="button" class="expand-toggle" aria-expanded="false" aria-controls="sobre-mi-mas" data-label-more="Leer más" data-label-less="Leer menos" hidden>Leer más</button>
     </section>
 
     <!-- ===================== Formación ===================== -->
@@ -201,26 +204,6 @@
           </ul>
         </div>
         <div class="stack-block">
-          <h3>Bases de datos</h3>
-          <ul class="stack-list">
-            <li><img src="img/icons/postgresql.svg" alt="" width="28" height="28" loading="lazy" />PostgreSQL</li>
-            <li><img src="img/icons/database.svg" alt="" width="28" height="28" loading="lazy" />SQL</li>
-            <li><img src="img/icons/aws.svg" alt="" width="28" height="28" loading="lazy" />Amazon Aurora <span class="stack-note">(nociones)</span></li>
-            <li><img src="img/icons/database.svg" alt="" width="28" height="28" loading="lazy" />NoSQL <span class="stack-note">(nociones)</span></li>
-            <li><img src="img/icons/dynamodb.svg" alt="" width="28" height="28" loading="lazy" />DynamoDB <span class="stack-note">(nociones)</span></li>
-            <li><img src="img/icons/mongodb.svg" alt="" width="28" height="28" loading="lazy" />MongoDB <span class="stack-note">(nociones)</span></li>
-          </ul>
-        </div>
-        <div class="stack-block">
-          <h3>Frontend</h3>
-          <ul class="stack-list">
-            <li><img src="img/icons/html5.svg" alt="" width="28" height="28" loading="lazy" />HTML</li>
-            <li><img src="img/icons/css3.svg" alt="" width="28" height="28" loading="lazy" />CSS</li>
-            <li><img src="img/icons/angular.svg" alt="" width="28" height="28" loading="lazy" />Angular</li>
-            <li><img src="img/icons/bootstrap.svg" alt="" width="28" height="28" loading="lazy" />Bootstrap</li>
-          </ul>
-        </div>
-        <div class="stack-block">
           <h3>Lenguajes</h3>
           <ul class="stack-list">
             <li><img src="img/icons/java.svg" alt="" width="28" height="28" loading="lazy" />Java</li>
@@ -230,11 +213,14 @@
           </ul>
         </div>
         <div class="stack-block">
-          <h3>Testing</h3>
+          <h3>Bases de datos</h3>
           <ul class="stack-list">
-            <li><img src="img/icons/junit.svg" alt="" width="28" height="28" loading="lazy" />JUnit <span class="stack-note">(nociones)</span></li>
-            <li><img src="img/icons/jest.svg" alt="" width="28" height="28" loading="lazy" />Jest <span class="stack-note">(nociones)</span></li>
-            <li><img src="img/icons/playwright.svg" alt="" width="28" height="28" loading="lazy" />Playwright <span class="stack-note">(nociones)</span></li>
+            <li><img src="img/icons/postgresql.svg" alt="" width="28" height="28" loading="lazy" />PostgreSQL</li>
+            <li><img src="img/icons/database.svg" alt="" width="28" height="28" loading="lazy" />SQL</li>
+            <li><img src="img/icons/aws.svg" alt="" width="28" height="28" loading="lazy" />Amazon Aurora <span class="stack-note">(nociones)</span></li>
+            <li><img src="img/icons/database.svg" alt="" width="28" height="28" loading="lazy" />NoSQL <span class="stack-note">(nociones)</span></li>
+            <li><img src="img/icons/dynamodb.svg" alt="" width="28" height="28" loading="lazy" />DynamoDB <span class="stack-note">(nociones)</span></li>
+            <li><img src="img/icons/mongodb.svg" alt="" width="28" height="28" loading="lazy" />MongoDB <span class="stack-note">(nociones)</span></li>
           </ul>
         </div>
         <div class="stack-block stack-block-wide">
@@ -248,6 +234,25 @@
             <li><img src="img/icons/linux.svg" alt="" width="28" height="28" loading="lazy" />Linux / SSH</li>
           </ul>
         </div>
+      </div>
+      <div id="stack-mas" class="stack-grid expandable">
+        <div class="stack-block">
+          <h3>Frontend</h3>
+          <ul class="stack-list">
+            <li><img src="img/icons/html5.svg" alt="" width="28" height="28" loading="lazy" />HTML</li>
+            <li><img src="img/icons/css3.svg" alt="" width="28" height="28" loading="lazy" />CSS</li>
+            <li><img src="img/icons/angular.svg" alt="" width="28" height="28" loading="lazy" />Angular</li>
+            <li><img src="img/icons/bootstrap.svg" alt="" width="28" height="28" loading="lazy" />Bootstrap</li>
+          </ul>
+        </div>
+        <div class="stack-block">
+          <h3>Testing</h3>
+          <ul class="stack-list">
+            <li><img src="img/icons/junit.svg" alt="" width="28" height="28" loading="lazy" />JUnit <span class="stack-note">(nociones)</span></li>
+            <li><img src="img/icons/jest.svg" alt="" width="28" height="28" loading="lazy" />Jest <span class="stack-note">(nociones)</span></li>
+            <li><img src="img/icons/playwright.svg" alt="" width="28" height="28" loading="lazy" />Playwright <span class="stack-note">(nociones)</span></li>
+          </ul>
+        </div>
         <div class="stack-block stack-block-wide">
           <h3>Herramientas</h3>
           <ul class="stack-list">
@@ -259,264 +264,276 @@
           </ul>
         </div>
       </div>
+      <button type="button" class="expand-toggle" aria-expanded="false" aria-controls="stack-mas" data-label-more="Mostrar más" data-label-less="Mostrar menos" hidden>Mostrar más</button>
     </section>
 
     <!-- ===================== Proyectos ===================== -->
     <section id="proyectos" class="section projects-section" aria-labelledby="proyectos-heading">
       <h2 id="proyectos-heading">Proyectos</h2>
-      <article class="project-card">
-        <a
-          class="project-media"
-          href="https://github.com/devdavco/coworking-light"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Abrir el repositorio del sistema de reservas para coworking"
-        >
-          <img
-            src="img/coworking-dashboard.webp"
-            alt="Vista de cliente del sistema de reservas: tarjetas de espacios, formulario de reserva con fecha y horario, y franjas libres del día"
-            width="1400"
-            height="560"
-            loading="lazy"
-          />
-        </a>
-        <p class="project-meta">
-          <span class="project-kind">Personal</span>
-          <span class="project-status">Demo temporalmente fuera de línea</span>
-        </p>
-        <h3 class="project-title">Despliegue en AWS de un sistema de reservas para coworking</h3>
-        <p class="project-description">
-          Puse en producción una aplicación web de reservas para coworking, con API en Spring Boot,
-          frontend en Angular y base de datos PostgreSQL. Configuré los entornos de desarrollo y
-          producción para que las credenciales salgan de variables de entorno y no del código, y dejé
-          un flujo sencillo para publicar nuevas versiones.
-        </p>
-        <ul class="project-tags">
-          <li>Docker</li>
-          <li>Docker Compose</li>
-          <li>AWS EC2</li>
-          <li>Amazon RDS</li>
-          <li>PostgreSQL</li>
-          <li>nginx</li>
-        </ul>
-        <p class="project-note">
-          Empaqueté el backend y el frontend en contenedores Docker para que funcionen igual en mi
-          equipo y en el servidor. Construyo las imágenes, las subo a Docker Hub y una instancia EC2
-          (un servidor virtual de AWS) las descarga y ejecuta. nginx sirve la página y redirige las
-          peticiones a la API. La base de datos está en Amazon RDS, el PostgreSQL administrado de AWS,
-          que se encarga de los respaldos y el mantenimiento. Por ahora la demo está apagada, pero el
-          repositorio tiene capturas del proyecto.
-        </p>
-        <div class="project-details">
-          <div>
-           <h4>Desafíos y soluciones</h4>
-            <ul>
-              <li>Se acabó la prueba en Railway; migré el backend a AWS con EC2 y RDS.</li>
-              <li>Aprendí el flujo del código al despliegue practicando en la consola de AWS.</li>
-              <li>Asocié una Elastic IP a EC2 para mantener la IP fija.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Características clave</h4>
-            <ul>
-              <li>Roles de cliente y administrador.</li>
-              <li>Reservas sin solapamientos gracias al bloqueo de fila en la base de datos.</li>
-              <li>Autenticación con JWT.</li>
-              <li>Migraciones con Flyway e integración continua con GitHub Actions.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Lo que aprendí</h4>
-            <ul>
-              <li>Llevé el proyecto de principio a fin: del primer sprint al despliegue en la nube.</li>
-              <li>Ahora distingo los tipos de instancia EC2.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="project-links">
+      <div class="projects-grid">
+        <article class="project-card">
           <a
-            class="link-secondary"
+            class="project-media"
             href="https://github.com/devdavco/coworking-light"
             target="_blank"
             rel="noopener noreferrer"
-          >Ver repositorio</a>
-        </div>
-      </article>
-      <article class="project-card">
-        <a
-          class="project-media"
-          href="https://chromewebstore.google.com/detail/simple-translate/alodemhdoppdhapkadiedlilchaceijm"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Ver Hotkey Translate en Chrome Web Store"
-        >
-          <img
-            src="img/hotkey-translate.webp"
-            alt="Hotkey Translate: texto seleccionado en una página que se traduce con el atajo Ctrl + Shift + 1"
-            width="1400"
-            height="560"
-            loading="lazy"
-          />
-        </a>
-        <p class="project-meta">
-          <span class="project-kind">Personal</span>
-        </p>
-        <h3 class="project-title">Hotkey Translate</h3>
-        <p class="project-description">
-          Creé una extensión de Chrome (Manifest V3) que traduce el texto seleccionado con un atajo
-          de teclado (Ctrl + Shift + 1) y reproduce su pronunciación (Ctrl + Shift + 2) sin salir de
-          la página. Abre Google Translate con la selección ya traducida y reproduce el audio desde
-          un documento offscreen, con la voz del sistema (chrome.tts) como respaldo. Antes se
-          llamaba Simple Translate.
-        </p>
-        <ul class="project-tags">
-          <li>JavaScript</li>
-          <li>Extensión de Chrome (Manifest V3)</li>
-          <li>Offscreen API</li>
-          <li>chrome.tts</li>
-        </ul>
-        <p class="project-note">
-          La publiqué en Chrome Web Store y sigo añadiéndole mejoras.
-        </p>
-        <div class="project-details">
-          <div>
-            <h4>Desafíos y soluciones</h4>
-            <ul>
-              <li>Quería traducir rápido con un par de teclas; lo resolví con atajos de teclado.</li>
-              <li>La empecé desde cero: estudié y programé hasta tenerla funcionando.</li>
-              <li>Me registré como developer en Chrome Web Store para publicarla.</li>
-            </ul>
+            aria-label="Abrir el repositorio del sistema de reservas para coworking"
+          >
+            <img
+              src="img/coworking-dashboard.webp"
+              alt="Vista de cliente del sistema de reservas: tarjetas de espacios, formulario de reserva con fecha y horario, y franjas libres del día"
+              width="1400"
+              height="560"
+              loading="lazy"
+            />
+          </a>
+          <p class="project-meta">
+            <span class="project-kind">Personal</span>
+            <span class="project-status">Demo temporalmente fuera de línea</span>
+          </p>
+          <h3 class="project-title">Despliegue en AWS de un sistema de reservas para coworking</h3>
+          <p class="project-description">
+            Puse en producción una aplicación web de reservas para coworking, con API en Spring Boot,
+            frontend en Angular y base de datos PostgreSQL. Configuré los entornos de desarrollo y
+            producción para que las credenciales salgan de variables de entorno y no del código, y dejé
+            un flujo sencillo para publicar nuevas versiones.
+          </p>
+          <ul class="project-tags">
+            <li>Docker</li>
+            <li>Docker Compose</li>
+            <li>AWS EC2</li>
+            <li>Amazon RDS</li>
+            <li>PostgreSQL</li>
+            <li>nginx</li>
+          </ul>
+          <div class="project-links">
+            <a
+              class="link-secondary"
+              href="https://github.com/devdavco/coworking-light"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Ver repositorio</a>
           </div>
-          <div>
-            <h4>Características clave</h4>
-            <ul>
-              <li>Traduce el texto seleccionado con Ctrl + Shift + 1.</li>
-              <li>Reproduce la pronunciación con Ctrl + Shift + 2.</li>
-              <li>Audio desde un documento offscreen, con chrome.tts como respaldo.</li>
-              <li>Publicada en Chrome Web Store con Manifest V3.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="project-links">
+          <details class="project-more">
+            <summary>Ver detalles</summary>
+            <p class="project-note">
+              Empaqueté el backend y el frontend en contenedores Docker para que funcionen igual en mi
+              equipo y en el servidor. Construyo las imágenes, las subo a Docker Hub y una instancia EC2
+              (un servidor virtual de AWS) las descarga y ejecuta. nginx sirve la página y redirige las
+              peticiones a la API. La base de datos está en Amazon RDS, el PostgreSQL administrado de AWS,
+              que se encarga de los respaldos y el mantenimiento. Por ahora la demo está apagada, pero el
+              repositorio tiene capturas del proyecto.
+            </p>
+            <div class="project-details">
+              <div>
+               <h4>Desafíos y soluciones</h4>
+                <ul>
+                  <li>Se acabó la prueba en Railway; migré el backend a AWS con EC2 y RDS.</li>
+                  <li>Aprendí el flujo del código al despliegue practicando en la consola de AWS.</li>
+                  <li>Asocié una Elastic IP a EC2 para mantener la IP fija.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Características clave</h4>
+                <ul>
+                  <li>Roles de cliente y administrador.</li>
+                  <li>Reservas sin solapamientos gracias al bloqueo de fila en la base de datos.</li>
+                  <li>Autenticación con JWT.</li>
+                  <li>Migraciones con Flyway e integración continua con GitHub Actions.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Lo que aprendí</h4>
+                <ul>
+                  <li>Llevé el proyecto de principio a fin: del primer sprint al despliegue en la nube.</li>
+                  <li>Ahora distingo los tipos de instancia EC2.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="project-card">
           <a
-            class="link-secondary"
+            class="project-media"
             href="https://chromewebstore.google.com/detail/simple-translate/alodemhdoppdhapkadiedlilchaceijm"
             target="_blank"
             rel="noopener noreferrer"
-          >Ver en Chrome Web Store</a>
-          <a
-            class="link-secondary"
-            href="https://github.com/devdavco/hotkey-translate"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Ver repositorio</a>
-        </div>
-      </article>
-      <article class="project-card">
-        <a
-          class="project-media"
-          href="https://technopet.cloudflare-bubbling537.workers.dev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Abrir el sitio en línea de TechnoPet"
-        >
-          <img
-            src="img/technopet.webp"
-            alt="Página de inicio de TechnoPet: menú con catálogo, nosotros y contacto, y un carrusel de productos tecnológicos para mascotas"
-            width="1400"
-            height="560"
-            loading="lazy"
-          />
-        </a>
-        <p class="project-meta">
-          <span class="project-kind project-kind-team">En equipo</span>
-        </p>
-        <h3 class="project-title">TechnoPet, tienda virtual de productos para mascotas</h3>
-        <p class="project-description">
-          Tienda virtual que construimos en equipo en el bootcamp de Generation Colombia (Grupo 9,
-          cohorte 14). Tiene catálogo de productos, carrito, registro e inicio de sesión y un panel
-          de administración. El backend es una API en Spring Boot con autenticación mediante JWT y
-          los datos viven en MySQL.
-        </p>
-        <ul class="project-tags">
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-          <li>Java 21</li>
-          <li>Spring Boot</li>
-          <li>Spring Security</li>
-          <li>JWT</li>
-          <li>Spring Data JPA</li>
-          <li>MySQL</li>
-          <li>Gradle</li>
-          <li>Cloudflare</li>
-          <li>Northflank</li>
-          <li>Snap Deploy</li>
-        </ul>
-        <p class="project-note">
-          Mi contribución: hice el footer, la página de login a partir del wireframe del equipo, la
-          sección "Conoce TechnoPet" de la página "sobre nosotros" y, en el catálogo, la barra de
-          búsqueda y la paginación. También apoyé la implementación de JWT, las pruebas de la API con
-          Bruno | Postman y el uso de localStorage. Cada quien tenía tareas asignadas, pero revisábamos
-          e integrábamos el trabajo en conjunto.
-        </p>
-        <p class="project-note">
-          Colaboradores (Grupo 9, cohorte 14):
-          <a
-            class="link-secondary"
-            href="https://github.com/JessicaMP"
-            target="_blank"
-            rel="noopener noreferrer"
-          >JessicaMP</a>,
-          <a
-            class="link-secondary"
-            href="https://github.com/stefa77777"
-            target="_blank"
-            rel="noopener noreferrer"
-          >stefa77777</a> y
-          <a
-            class="link-secondary"
-            href="https://github.com/Juanramosac"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Juanramosac</a>.
-        </p>
-        <div class="project-details">
-          <div>
-            <h4>Desafíos y soluciones</h4>
-            <ul>
-              <li>Éramos cuatro en un repo: una rama por funcionalidad para no pisarnos el código.</li>
-              <li>Acordamos endpoints y formatos de datos antes de conectar frontend y backend.</li>
-              <li>Ayudé con JWT: un filtro de Spring Security valida el token antes del controlador.</li>
-              <li>Probamos la API con Bruno y Postman y guardamos datos con localStorage.</li>
-            </ul>
+            aria-label="Ver Hotkey Translate en Chrome Web Store"
+          >
+            <img
+              src="img/hotkey-translate.webp"
+              alt="Hotkey Translate: texto seleccionado en una página que se traduce con el atajo Ctrl + Shift + 1"
+              width="1400"
+              height="560"
+              loading="lazy"
+            />
+          </a>
+          <p class="project-meta">
+            <span class="project-kind">Personal</span>
+          </p>
+          <h3 class="project-title">Hotkey Translate</h3>
+          <p class="project-description">
+            Creé una extensión de Chrome (Manifest V3) que traduce el texto seleccionado con un atajo
+            de teclado (Ctrl + Shift + 1) y reproduce su pronunciación (Ctrl + Shift + 2) sin salir de
+            la página. Abre Google Translate con la selección ya traducida y reproduce el audio desde
+            un documento offscreen, con la voz del sistema (chrome.tts) como respaldo. Antes se
+            llamaba Simple Translate.
+          </p>
+          <ul class="project-tags">
+            <li>JavaScript</li>
+            <li>Extensión de Chrome (Manifest V3)</li>
+            <li>Offscreen API</li>
+            <li>chrome.tts</li>
+          </ul>
+          <div class="project-links">
+            <a
+              class="link-secondary"
+              href="https://chromewebstore.google.com/detail/simple-translate/alodemhdoppdhapkadiedlilchaceijm"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Ver en Chrome Web Store</a>
+            <a
+              class="link-secondary"
+              href="https://github.com/devdavco/hotkey-translate"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Ver repositorio</a>
           </div>
-          <div>
-            <h4>Características clave</h4>
-            <ul>
-              <li>Registro e inicio de sesión con JWT (Spring Security y JJWT).</li>
-              <li>API REST por capas, con validación de datos y manejo de excepciones.</li>
-              <li>Catálogo por categorías con búsqueda y paginación, carrito y panel de administración.</li>
-              <li>MySQL con modelo entidad-relación, scripts de creación y datos de prueba.</li>
-              <li>Desplegado en la nube con Cloudflare, Northflank y Snap Deploy.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="project-links">
+          <details class="project-more">
+            <summary>Ver detalles</summary>
+            <p class="project-note">
+              La publiqué en Chrome Web Store y sigo añadiéndole mejoras.
+            </p>
+            <div class="project-details">
+              <div>
+                <h4>Desafíos y soluciones</h4>
+                <ul>
+                  <li>Quería traducir rápido con un par de teclas; lo resolví con atajos de teclado.</li>
+                  <li>La empecé desde cero: estudié y programé hasta tenerla funcionando.</li>
+                  <li>Me registré como developer en Chrome Web Store para publicarla.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Características clave</h4>
+                <ul>
+                  <li>Traduce el texto seleccionado con Ctrl + Shift + 1.</li>
+                  <li>Reproduce la pronunciación con Ctrl + Shift + 2.</li>
+                  <li>Audio desde un documento offscreen, con chrome.tts como respaldo.</li>
+                  <li>Publicada en Chrome Web Store con Manifest V3.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </article>
+        <article class="project-card">
           <a
-            class="link-secondary"
+            class="project-media"
             href="https://technopet.cloudflare-bubbling537.workers.dev/"
             target="_blank"
             rel="noopener noreferrer"
-          >Ver sitio en línea</a>
-          <a
-            class="link-secondary"
-            href="https://github.com/devdavco/TechnoPet"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Ver repositorio</a>
-        </div>
-      </article>
+            aria-label="Abrir el sitio en línea de TechnoPet"
+          >
+            <img
+              src="img/technopet.webp"
+              alt="Página de inicio de TechnoPet: menú con catálogo, nosotros y contacto, y un carrusel de productos tecnológicos para mascotas"
+              width="1400"
+              height="560"
+              loading="lazy"
+            />
+          </a>
+          <p class="project-meta">
+            <span class="project-kind project-kind-team">En equipo</span>
+          </p>
+          <h3 class="project-title">TechnoPet, tienda virtual de productos para mascotas</h3>
+          <p class="project-description">
+            Tienda virtual que construimos en equipo en el bootcamp de Generation Colombia (Grupo 9,
+            cohorte 14). Tiene catálogo de productos, carrito, registro e inicio de sesión y un panel
+            de administración. El backend es una API en Spring Boot con autenticación mediante JWT y
+            los datos viven en MySQL.
+          </p>
+          <ul class="project-tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Java 21</li>
+            <li>Spring Boot</li>
+            <li>Spring Security</li>
+            <li>JWT</li>
+            <li>Spring Data JPA</li>
+            <li>MySQL</li>
+            <li>Gradle</li>
+            <li>Cloudflare</li>
+            <li>Northflank</li>
+            <li>Snap Deploy</li>
+          </ul>
+          <div class="project-links">
+            <a
+              class="link-secondary"
+              href="https://technopet.cloudflare-bubbling537.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Ver sitio en línea</a>
+            <a
+              class="link-secondary"
+              href="https://github.com/devdavco/TechnoPet"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Ver repositorio</a>
+          </div>
+          <details class="project-more">
+            <summary>Ver detalles</summary>
+            <p class="project-note">
+              Mi contribución: hice el footer, la página de login a partir del wireframe del equipo, la
+              sección "Conoce TechnoPet" de la página "sobre nosotros" y, en el catálogo, la barra de
+              búsqueda y la paginación. También apoyé la implementación de JWT, las pruebas de la API con
+              Bruno | Postman y el uso de localStorage. Cada quien tenía tareas asignadas, pero revisábamos
+              e integrábamos el trabajo en conjunto.
+            </p>
+            <p class="project-note">
+              Colaboradores (Grupo 9, cohorte 14):
+              <a
+                class="link-secondary"
+                href="https://github.com/JessicaMP"
+                target="_blank"
+                rel="noopener noreferrer"
+              >JessicaMP</a>,
+              <a
+                class="link-secondary"
+                href="https://github.com/stefa77777"
+                target="_blank"
+                rel="noopener noreferrer"
+              >stefa77777</a> y
+              <a
+                class="link-secondary"
+                href="https://github.com/Juanramosac"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Juanramosac</a>.
+            </p>
+            <div class="project-details">
+              <div>
+                <h4>Desafíos y soluciones</h4>
+                <ul>
+                  <li>Éramos cuatro en un repo: una rama por funcionalidad para no pisarnos el código.</li>
+                  <li>Acordamos endpoints y formatos de datos antes de conectar frontend y backend.</li>
+                  <li>Ayudé con JWT: un filtro de Spring Security valida el token antes del controlador.</li>
+                  <li>Probamos la API con Bruno y Postman y guardamos datos con localStorage.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Características clave</h4>
+                <ul>
+                  <li>Registro e inicio de sesión con JWT (Spring Security y JJWT).</li>
+                  <li>API REST por capas, con validación de datos y manejo de excepciones.</li>
+                  <li>Catálogo por categorías con búsqueda y paginación, carrito y panel de administración.</li>
+                  <li>MySQL con modelo entidad-relación, scripts de creación y datos de prueba.</li>
+                  <li>Desplegado en la nube con Cloudflare, Northflank y Snap Deploy.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </article>
+      </div>
     </section>
 
     <!-- ===================== Blog (vista previa) ===================== -->
