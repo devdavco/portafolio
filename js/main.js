@@ -78,12 +78,52 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Reveal-on-scroll de las secciones (progresivo: sin JS o sin soporte,
-  // el contenido queda visible por defecto vía CSS).
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
+  // Contenido plegable ("Leer más" / "Mostrar más"). Sin JS todo queda visible y el botón
+  // oculto. Se pliega con hidden="until-found" para que la búsqueda del navegador (Ctrl+F)
+  // encuentre el texto y lo despliegue sola (evento beforematch).
+  document.querySelectorAll(".expand-toggle[aria-controls]").forEach((button) => {
+    const content = document.getElementById(button.getAttribute("aria-controls"));
+    if (!content) {
+      return;
+    }
+    const section = button.closest("section") || content;
+    const labelMore = button.dataset.labelMore || button.textContent;
+    const labelLess = button.dataset.labelLess || button.textContent;
+
+    const setExpanded = (expanded) => {
+      if (expanded) {
+        content.removeAttribute("hidden");
+      } else {
+        content.setAttribute("hidden", "until-found");
+      }
+      button.setAttribute("aria-expanded", String(expanded));
+      button.textContent = expanded ? labelLess : labelMore;
+    };
+
+    setExpanded(false);
+    button.hidden = false;
+
+    button.addEventListener("click", () => {
+      const expand = button.getAttribute("aria-expanded") !== "true";
+      setExpanded(expand);
+      // Al plegar, si el inicio de la sección quedó fuera de vista, volver a él.
+      if (!expand && section.getBoundingClientRect().top < 0) {
+        section.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    });
+
+    content.addEventListener("beforematch", () => setExpanded(true));
+  });
+
+  // Reveal-on-scroll de las secciones (progresivo: sin JS o sin soporte,
+  // el contenido queda visible por defecto vía CSS).
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     return;
   }

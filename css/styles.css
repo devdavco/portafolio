@@ -523,12 +523,118 @@ a {
   transform: scale(1.02);
 }
 
-.project-card + .project-card {
-  margin-top: 1.5rem;
+/* La sección de proyectos usa el ancho del hero para el grid de tarjetas */
+.projects-section {
+  max-width: 1080px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-card {
+    padding: 1.5rem;
+  }
+
+  .project-media {
+    margin: -1.5rem -1.5rem 0.5rem;
+  }
 }
 
 .project-title {
   font-size: 1.2rem;
+}
+
+/* Desplegable "Ver detalles" de cada tarjeta */
+.project-more > * + * {
+  margin-top: 1rem;
+}
+
+.project-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  transition: opacity var(--transition);
+}
+
+.project-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-more summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform var(--transition);
+}
+
+.project-more[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.project-more summary:hover {
+  opacity: 0.85;
+}
+
+/* Las tarjetas en grid son estrechas: los detalles van en una columna */
+.project-more .project-details {
+  grid-template-columns: 1fr;
+}
+
+/* ===================================================
+   Contenido plegable ("Leer más" / "Mostrar más")
+   =================================================== */
+/* El contenido usa hidden="until-found": no debe llevar padding ni borde propios,
+   y no se añade ninguna regla global [hidden] { display: none } que lo anule. */
+.prose-section .expandable > p:first-child {
+  margin-top: 1rem;
+}
+
+/* Continúa la línea divisoria del stack solo cuando el bloque está desplegado */
+.stack-grid.expandable:not([hidden]) {
+  margin-top: 1px;
+}
+
+.expand-toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.expand-toggle:hover,
+.expand-toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.expand-toggle[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-more summary::before {
+    transition: none;
+  }
 }
 
 .project-description {
