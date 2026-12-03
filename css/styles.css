@@ -35,11 +35,13 @@
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
-/* Íconos dibujados en blanco (AWS, GitHub, Linux): se invierten en tema claro
+/* Íconos dibujados en blanco (AWS, GitHub, Linux, Gradle, JWT): se invierten en tema claro
    conservando el tono (el naranja de AWS sigue siendo naranja). */
 [data-theme="light"] img[src$="icons/aws.svg"],
 [data-theme="light"] img[src$="icons/github.svg"],
-[data-theme="light"] img[src$="icons/linux.svg"] {
+[data-theme="light"] img[src$="icons/linux.svg"],
+[data-theme="light"] img[src$="icons/gradle.svg"],
+[data-theme="light"] img[src$="icons/jwt.svg"] {
   filter: invert(1) hue-rotate(180deg);
 }
 
@@ -380,7 +382,8 @@ a {
 
 .timeline li {
   display: grid;
-  grid-template-columns: 120px 1fr;
+  /* 150px: "Práctica pendiente" / "Internship pending" no caben en una línea con menos */
+  grid-template-columns: 150px 1fr;
   gap: 1.5rem;
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--border);
@@ -420,51 +423,71 @@ a {
 /* ===================================================
    Stack técnico
    =================================================== */
+/* Una fila por categoría: nombre a la izquierda y fichas de tecnologías a la derecha.
+   En pantallas estrechas el nombre va arriba (ver media query al final del bloque). */
+.stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: -0.75rem 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.stack-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.stack-legend-item::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.6rem;
+  border: 1px solid var(--text-muted);
+}
+
+.stack-legend-basic::before {
+  border-style: dashed;
+}
+
 .stack-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
+  border-top: 1px solid var(--border);
 }
 
 .stack-block {
-  background: var(--bg);
-  padding: 1.75rem;
-}
-
-.stack-block-wide {
-  grid-column: 1 / -1;
-}
-
-.stack-block-primary {
-  grid-column: 1 / -1;
-  background: var(--bg-raised);
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 0.6rem 1.25rem;
+  align-items: start;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .stack-block h3 {
+  padding-top: 0.35rem;
   font-size: 0.85rem;
   font-family: var(--font-mono);
   color: var(--text-muted);
-  margin-bottom: 1rem;
   font-weight: 500;
 }
 
 .stack-list {
   list-style: none;
-  display: grid;
-  /* 200px deja holgura a nombres como "JavaScript" o "Docker Compose" en cualquier navegador */
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
-  gap: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .stack-list li {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  font-size: 0.98rem;
-  padding: 0.55rem 0.75rem;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.65rem;
   border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg-raised) 70%, transparent);
+  background: var(--bg-raised);
   transition: border-color var(--transition), transform var(--transition);
 }
 
@@ -474,19 +497,36 @@ a {
 }
 
 .stack-list img {
-  width: 26px;
-  height: 26px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   object-fit: contain;
 }
 
-.stack-note {
-  color: var(--text-muted);
-  font-size: 0.78rem;
+/* Nociones: borde punteado (explicado en la leyenda). El texto "(nociones)" queda oculto a la
+   vista pero lo leen los lectores de pantalla. */
+.stack-list li:has(.stack-note) {
+  border-style: dashed;
+  color: var(--text-secondary);
 }
 
-.stack-block-primary .stack-list li {
-  background: var(--bg);
+.stack-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .stack-block {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-block h3 {
+    padding-top: 0;
+  }
 }
 
 /* ===================================================
@@ -594,17 +634,136 @@ a {
 }
 
 /* ===================================================
+   Proyectos con JS: tarjetas de igual tamaño + modal
+   =================================================== */
+/* Todas las filas miden lo mismo y cada tarjeta ocupa su celda completa */
+.projects-grid.is-enhanced {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+/* Ficha "+N" de las tecnologías ocultas en la tarjeta */
+.project-tags .project-tags-more {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Botón "Detalles": siempre al pie de la tarjeta */
+.project-open {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.project-open:hover,
+.project-open:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.project-dialog {
+  width: min(760px, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.project-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+/* Evita que la página de fondo se desplace mientras la modal está abierta */
+html:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.project-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-dialog-header .project-meta {
+  margin-bottom: 0.6rem;
+}
+
+.project-dialog-close {
+  flex-shrink: 0;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.project-dialog-close:hover,
+.project-dialog-close:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.project-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem 1.75rem 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.project-dialog-body .project-description,
+.project-dialog-body .project-note {
+  max-width: none;
+}
+
+.project-dialog-body .project-details {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 640px) {
+  .project-dialog {
+    width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .project-dialog-header,
+  .project-dialog-body {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+/* ===================================================
    Contenido plegable ("Leer más" / "Mostrar más")
    =================================================== */
 /* El contenido usa hidden="until-found": no debe llevar padding ni borde propios,
    y no se añade ninguna regla global [hidden] { display: none } que lo anule. */
 .prose-section .expandable > p:first-child {
   margin-top: 1rem;
-}
-
-/* Continúa la línea divisoria del stack solo cuando el bloque está desplegado */
-.stack-grid.expandable:not([hidden]) {
-  margin-top: 1px;
 }
 
 .expand-toggle {
@@ -668,8 +827,45 @@ a {
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 0.75rem;
   margin-top: 0.25rem;
+}
+
+/* Enlaces del proyecto como botones: el primero (demo / sitio) va relleno con el acento
+   y los demás (repositorios) con borde. La flecha indica que abren en otra pestaña. */
+.project-links .link-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color var(--transition), border-color var(--transition), opacity var(--transition);
+}
+
+.project-links .link-secondary::after {
+  content: "↗" / "";
+}
+
+.project-links .link-secondary:hover,
+.project-links .link-secondary:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.project-links .link-secondary:first-child {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.project-links .link-secondary:first-child:hover,
+.project-links .link-secondary:first-child:focus-visible {
+  opacity: 0.9;
 }
 
 /* ===================================================
@@ -779,10 +975,6 @@ a {
     white-space: nowrap;
   }
 
-  .stack-grid {
-    grid-template-columns: 1fr;
-  }
-
   .timeline li {
     grid-template-columns: 1fr;
     gap: 0.5rem;
@@ -792,12 +984,13 @@ a {
     display: inline;
   }
 
-  .contact-label {
-    width: auto;
+  /* En una sola línea, separa los periodos: "2014 – 2017 · 2025 – 2026" */
+  .timeline-status-sub + .timeline-status-sub::before {
+    content: "· ";
   }
 
-  .stack-block {
-    padding: 1.25rem;
+  .contact-label {
+    width: auto;
   }
 
   .project-card {
@@ -806,34 +999,6 @@ a {
 
   .project-media {
     margin: -1.5rem -1.5rem 0.5rem;
-  }
-
-  .stack-list {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
-  }
-}
-
-/* Tecnologías con nota "(nociones)": ocupan la fila completa para que la nota no se desborde
-   (span 2 creaba una columna extra cuando solo cabía una). */
-.stack-list li:has(.stack-note) {
-  grid-column: 1 / -1;
-}
-
-/* Backend: columnas de al menos 215px para que un ítem con nota corta (Node.js) quepa en una
-   sola columna; así queda Spring Boot | Hibernate, Maven | Node.js y Microservicios a lo ancho. */
-.stack-block-primary .stack-list {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr));
-}
-
-.stack-list li.stack-item-compact {
-  grid-column: auto;
-}
-
-/* Por debajo de 720px los bloques del stack van en una columna: en dos columnas no caben
-   nombres largos con nota, como "Amazon Aurora (nociones)". */
-@media (max-width: 720px) {
-  .stack-grid {
-    grid-template-columns: 1fr;
   }
 }
 

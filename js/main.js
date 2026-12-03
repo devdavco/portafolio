@@ -10,8 +10,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement;
   const lang = root.getAttribute("lang") === "en" ? "en" : "es";
   const strings = {
-    es: { toLight: "Cambiar a tema claro", toDark: "Cambiar a tema oscuro" },
-    en: { toLight: "Switch to light theme", toDark: "Switch to dark theme" },
+    es: {
+      toLight: "Cambiar a tema claro",
+      toDark: "Cambiar a tema oscuro",
+      close: "Cerrar",
+      moreTags: (n) => `y ${n} tecnologías más`,
+    },
+    en: {
+      toLight: "Switch to light theme",
+      toDark: "Switch to dark theme",
+      close: "Close",
+      moreTags: (n) => `and ${n} more technologies`,
+    },
   };
   const t = strings[lang];
 
@@ -121,6 +131,114 @@ document.addEventListener("DOMContentLoaded", () => {
 
     content.addEventListener("beforematch", () => setExpanded(true));
   });
+
+  // Tarjetas de proyecto de igual tamaño: la tarjeta muestra imagen, tipo, nombre y las primeras
+  // tecnologías; "Detalles" abre el resto en una ventana modal. Sin JS (o sin <dialog>)
+  // el <details> de cada tarjeta se despliega en línea como antes.
+  const projectsGrid = document.querySelector(".projects-grid");
+  const VISIBLE_TAGS = 5;
+
+  if (projectsGrid && typeof HTMLDialogElement === "function") {
+    projectsGrid.querySelectorAll(".project-card").forEach((card, index) => {
+      const details = card.querySelector(":scope > details.project-more");
+      const summary = details && details.querySelector(":scope > summary");
+      const title = card.querySelector(":scope > .project-title");
+      if (!details || !summary || !title) {
+        return;
+      }
+      const id = `proyecto-${index + 1}`;
+
+      // Modal: cabecera (tipo, nombre y cerrar) + el contenido del <details>.
+      const dialog = document.createElement("dialog");
+      dialog.className = "project-dialog";
+      dialog.id = `${id}-dialogo`;
+      dialog.setAttribute("aria-labelledby", `${id}-titulo`);
+
+      const header = document.createElement("div");
+      header.className = "project-dialog-header";
+      const heading = document.createElement("div");
+      const meta = card.querySelector(":scope > .project-meta");
+      if (meta) {
+        heading.append(meta.cloneNode(true));
+      }
+      const dialogTitle = document.createElement("h3");
+      dialogTitle.className = "project-title";
+      dialogTitle.id = `${id}-titulo`;
+      dialogTitle.textContent = title.textContent;
+      heading.append(dialogTitle);
+
+      const closeForm = document.createElement("form");
+      closeForm.method = "dialog";
+      const closeButton = document.createElement("button");
+      closeButton.className = "project-dialog-close";
+      closeButton.textContent = t.close;
+      closeForm.append(closeButton);
+      header.append(heading, closeForm);
+
+      const body = document.createElement("div");
+      body.className = "project-dialog-body";
+      [...details.children].forEach((child) => {
+        if (child !== summary) {
+          body.append(child);
+        }
+      });
+
+      // La modal lleva la lista completa de tecnologías después de la descripción y de los
+      // botones de enlaces, para que los botones queden a la vista sin desplazarse.
+      const tags = card.querySelector(":scope > .project-tags");
+      if (tags) {
+        const allTags = tags.cloneNode(true);
+        const anchor =
+          body.querySelector(".project-links") || body.querySelector(".project-description");
+        if (anchor) {
+          anchor.after(allTags);
+        } else {
+          body.prepend(allTags);
+        }
+
+        // En la tarjeta solo se ven las primeras tecnologías y una ficha "+N".
+        const items = [...tags.children];
+        if (items.length > VISIBLE_TAGS) {
+          items.slice(VISIBLE_TAGS).forEach((item) => {
+            item.hidden = true;
+          });
+          const more = document.createElement("li");
+          more.className = "project-tags-more";
+          const hiddenCount = items.length - VISIBLE_TAGS;
+          const moreLabel = document.createElement("span");
+          moreLabel.className = "visually-hidden";
+          moreLabel.textContent = ` ${t.moreTags(hiddenCount)}`;
+          more.append(`+${hiddenCount}`, moreLabel);
+          tags.append(more);
+        }
+      }
+
+      dialog.append(header, body);
+
+      // Botón que reemplaza al <summary>; conserva su texto ("Detalles" / "Details").
+      const openButton = document.createElement("button");
+      openButton.type = "button";
+      openButton.className = "project-open";
+      openButton.textContent = summary.textContent.trim();
+      openButton.setAttribute("aria-haspopup", "dialog");
+      openButton.setAttribute("aria-controls", dialog.id);
+      openButton.addEventListener("click", () => {
+        dialog.showModal();
+        body.scrollTop = 0;
+      });
+
+      // Clic en el fondo oscuro (fuera del contenido) cierra la modal.
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+
+      details.replaceWith(openButton, dialog);
+    });
+
+    projectsGrid.classList.add("is-enhanced");
+  }
 
   // Reveal-on-scroll de las secciones (progresivo: sin JS o sin soporte,
   // el contenido queda visible por defecto vía CSS).
